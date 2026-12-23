@@ -324,5 +324,4 @@ opening a pull request, and keep changes focused.
 
 ## License
 
-No licence file is included in this repository, so all rights are reserved by the author. If you
-intend it to be open source, add one (for example MIT or Apache-2.0).
+MIT License © 2026 Manish Wagle.
