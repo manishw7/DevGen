@@ -50,8 +50,13 @@ DISTRICTS = [
     "Kathmandu", "Lalitpur", "Bhaktapur", "Makwanpur",
     "Chitwan", "Gorkha", "Tanahu", "Kaski", "Pokhara",
 ]
+# \b does not work around Devanagari words: they often end in a combining
+# mark (anusvara, matra) which Python does not count as a word character, so
+# "काठमाडौं" has no boundary after it. Use explicit block-aware lookarounds.
+_DISTRICT_LEFT = r"(?<![\w\u0900-\u097F])"
+_DISTRICT_RIGHT = r"(?![\w\u0900-\u097F])"
 DISTRICT_PATTERN = re.compile(
-    r"\b(" + "|".join(re.escape(d) for d in DISTRICTS) + r")\b",
+    _DISTRICT_LEFT + r"(" + "|".join(re.escape(d) for d in DISTRICTS) + r")" + _DISTRICT_RIGHT,
     re.IGNORECASE
 )
 
