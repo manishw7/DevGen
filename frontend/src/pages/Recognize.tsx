@@ -145,13 +145,6 @@ export default function Recognize() {
     }
   }
 
-  function clearSelection() {
-    setFile(null);
-    setPreview(null);
-    setResult(null);
-    setError(null);
-  }
-
   function getConfidenceClass(score: number) {
     if (score >= 0.85) return "high-conf";
     if (score >= 0.6) return "medium-conf";

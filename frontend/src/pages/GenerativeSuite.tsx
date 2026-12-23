@@ -19,7 +19,7 @@ export default function GenerativeSuite() {
 
   // LDM State
   const [ldmText, setLdmText] = useState('नमस्ते');
-  const [ldmFont, setLdmFont] = useState('font.ttf');
+  const [ldmFont] = useState('font.ttf');
   const [conditioningScale, setConditioningScale] = useState(1.5);
   const [ldmInfo, setLdmInfo] = useState<any>(null);
   const [loadingLdm, setLoadingLdm] = useState(false);
