@@ -94,8 +94,27 @@ def _resolve_path(path_value: str, project_root: Path) -> Path:
     return (project_root / path).resolve()
 
 
+_ADAPTER_WEIGHT_FILES = (
+    "adapter_model.safetensors",
+    "adapter_model.bin",
+    "adapter_model.pt",
+    "adapter_model.pth",
+    "pytorch_lora_weights.safetensors",
+    "pytorch_lora_weights.bin",
+)
+
+
 def _has_adapter_files(path: Path) -> bool:
-    return path.is_dir() and (path / "adapter_config.json").exists()
+    """A LoRA adapter is only usable with both a config and real weights.
+
+    The config is committed but the weights are gitignored, and handing PEFT a
+    config-only folder made it treat the local path as a Hub repo id and fail.
+    """
+    return (
+        path.is_dir()
+        and (path / "adapter_config.json").exists()
+        and any((path / name).exists() for name in _ADAPTER_WEIGHT_FILES)
+    )
 
 
 def _checkpoint_sort_key(path: Path) -> tuple[int, str]:
